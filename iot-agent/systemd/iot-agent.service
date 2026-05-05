@@ -1,0 +1,26 @@
+[Unit]
+Description=IoT Remote Execution Agent for Raspberry Pi
+After=network-online.target
+Wants=network-online.target
+StartLimitInterval=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=__PROJECT_DIR__
+Environment="PATH=__PROJECT_DIR__/venv/bin"
+ExecStart=__PYTHON_BIN__ __PROJECT_DIR__/agent.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+StandardInput=null
+
+# Resource limits
+MemoryLimit=512M
+CPUQuota=80%
+
+[Install]
+WantedBy=multi-user.target
